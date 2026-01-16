@@ -1,0 +1,194 @@
+/* --- style.css --- */
+:root {
+    --primary: #FFD700; /* Gold */
+    --dark: #111111;
+    --light-dark: #1f1f1f;
+    --text: #ffffff;
+    --gray: #b3b3b3;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* --- UTILITIES --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-header h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 10px; }
+.section-header p { color: var(--gray); max-width: 600px; margin: 0 auto; }
+section { padding: 80px 0; }
+
+/* --- BUTTONS --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--primary);
+    color: var(--dark);
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 4px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: var(--dark); }
+
+/* --- NAVIGATION --- */
+.navbar {
+    background: rgba(17, 17, 17, 0.95);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid #333;
+}
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: var(--primary); }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { font-size: 0.9rem; font-weight: 600; text-transform: uppercase; transition: var(--transition); }
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.hero-content h1 { font-size: 4rem; text-transform: uppercase; line-height: 1.1; margin-bottom: 20px; }
+.hero-content span { color: var(--primary); }
+.hero-content p { font-size: 1.2rem; margin-bottom: 40px; color: #ddd; }
+
+/* --- FEATURES & GENERAL CARDS --- */
+.features-grid, .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+.feature-box, .card {
+    background: var(--light-dark);
+    padding: 30px;
+    border: 1px solid #333;
+    transition: all 0.3s ease;
+}
+.feature-box:hover, .card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+/* --- TRAINER & ZOOM STYLES (HOME PAGE) --- */
+.trainer-card {
+    background: #252525;
+    border-radius: 8px;
+    overflow: hidden; /* Required for zoom */
+    transition: transform 0.3s ease;
+}
+.trainer-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+
+/* The Zoom Frame */
+.zoom-frame {
+    width: 100%;
+    height: 350px;
+    overflow: hidden; /* Cuts off the image when it grows */
+}
+.zoom-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-position: top center;
+    transition: transform 0.5s ease; /* Smooth zoom speed */
+}
+/* Trigger Zoom */
+.trainer-card:hover .zoom-frame img { transform: scale(1.1); }
+
+
+/* --- TRANSFORMATIONS PAGE (SIDE BY SIDE) --- */
+.transform-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Force 2 columns side-by-side */
+    gap: 30px;
+    margin-bottom: 50px;
+}
+.transform-card {
+    background: #1f1f1f;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+.transform-card:hover { border-color: var(--primary); }
+
+/* Comparison Photos Container */
+.compare-container {
+    display: flex;
+    width: 100%;
+    height: 300px;
+    gap: 5px;
+    margin-bottom: 15px;
+    overflow: hidden; /* Keeps zoom inside box */
+    border-radius: 4px;
+}
+.compare-container img {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+/* Trigger Zoom on Client Cards */
+.transform-card:hover .compare-container img { transform: scale(1.1); }
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+    color: var(--primary);
+    font-weight: bold;
+}
+
+/* --- FOOTER --- */
+.footer { background: #000; padding: 60px 0 20px; margin-top: auto; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+.footer h4 { color: var(--primary); margin-bottom: 20px; }
+.footer ul li { margin-bottom: 10px; color: var(--gray); }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+    .menu-toggle { display: block !important; color: white; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--dark);
+        text-align: center;
+        padding: 20px 0;
+        border-bottom: 2px solid var(--primary);
+    }
+    .nav-links.active { display: flex; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .transform-grid { grid-template-columns: 1fr; } /* Stack cards on phone */
+}
